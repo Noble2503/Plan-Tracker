@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111827" />
+  <title>Plan Progress Tracker</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-wrap">
+      <h1>Plan Progress Tracker</h1>
+      <p class="subtitle">Track plans, deadlines, and progress — saved on this device.</p>
+    </div>
+
+    <div class="top-actions">
+      <button id="btnNew" class="btn primary">+ New Plan</button>
+      <button id="btnExport" class="btn">Export</button>
+      <label class="btn file-btn">
+        Import
+        <input id="fileImport" type="file" accept="application/json" />
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls card">
+      <div class="control-row">
+        <input id="search" class="input" placeholder="Search plans…" />
+        <select id="filter" class="select">
+          <option value="all">All</option>
+          <option value="active">Active</option>
+          <option value="done">Done</option>
+          <option value="overdue">Overdue</option>
+        </select>
+        <select id="sort" class="select">
+          <option value="updated_desc">Recently updated</option>
+          <option value="due_asc">Due date (soonest)</option>
+          <option value="progress_desc">Progress (high → low)</option>
+          <option value="priority_desc">Priority (high → low)</option>
+        </select>
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="list" id="list"></section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal card">
+      <div class="modal-header">
+        <h2 id="modalTitle">New Plan</h2>
+        <button class="icon-btn" id="btnClose" aria-label="Close">✕</button>
+      </div>
+
+      <form id="planForm" class="form">
+        <div class="grid">
+          <div class="field">
+            <label>Title *</label>
+            <input id="fTitle" class="input" required maxlength="80" placeholder="e.g., Finish CV + apply to 5 jobs" />
+          </div>
+
+          <div class="field">
+            <label>Category</label>
+            <input id="fCategory" class="input" maxlength="30" placeholder="e.g., Career / Study / Health" />
+          </div>
+
+          <div class="field">
+            <label>Priority</label>
+            <select id="fPriority" class="select">
+              <option value="1">Low</option>
+              <option value="2">Medium</option>
+              <option value="3">High</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Status</label>
+            <select id="fStatus" class="select">
+              <option value="not_started">Not started</option>
+              <option value="in_progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Start date</label>
+            <input id="fStart" class="input" type="date" />
+          </div>
+
+          <div class="field">
+            <label>Target date</label>
+            <input id="fDue" class="input" type="date" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Progress: <span id="progressLabel">0%</span></label>
+          <input id="fProgress" type="range" min="0" max="100" step="5" value="0" />
+        </div>
+
+        <div class="field">
+          <label>Notes</label>
+          <textarea id="fNotes" class="textarea" rows="4" maxlength="600"
+            placeholder="Next action, blockers, links, etc."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btnDelete" class="btn danger hidden">Delete</button>
+          <div class="spacer"></div>
+          <button type="button" id="btnCancel" class="btn">Cancel</button>
+          <button type="submit" class="btn primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
